@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Young Compete – Empowering Careers & Brands</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --accent: #ff5c28;
+    --accent2: #ffb347;
+    --text: #f0ede8;
+    --muted: #7a7890;
+    --border: rgba(255,255,255,0.07);
+    --gradient: linear-gradient(135deg, #ff5c28 0%, #ffb347 100%);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gradient);
+    color: #fff !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    transition: opacity 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--text);
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+  .mobile-close {
+    position: absolute;
+    top: 1.5rem; right: 5vw;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--muted);
+    background: none;
+    border: none;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5vw 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(255,92,40,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,179,71,0.08) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(255,92,40,0.3);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: normal;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 44ch;
+    line-height: 1.65;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gradient);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 30px rgba(255,92,40,0.35);
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,92,40,0.45); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+  .hero-stats {
+    margin-top: 5rem;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, var(--muted), transparent);
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .marquee-track span.accent { color: var(--accent); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .section-sub {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 48ch;
+    line-height: 1.7;
+  }
+
+  /* INITIATIVES */
+  .initiatives { background: var(--surface); }
+  .init-grid {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .init-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .init-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .init-card:hover { background: var(--surface2); }
+  .init-card:hover::before { transform: scaleX(1); }
+  .init-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(255,92,40,0.1);
+    border: 1px solid rgba(255,92,40,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .init-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .init-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .init-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .init-link:hover { gap: 0.7rem; }
+
+  /* EVENTS */
+  .events-grid {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .event-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .event-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,92,40,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .event-thumb {
+    height: 200px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-thumb-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background: var(--gradient);
+  }
+  .event-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .event-body { padding: 1.5rem; }
+  .event-date {
+    font-size: 0.78rem;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .event-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .event-body p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+  .event-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .event-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .event-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .event-btn:hover { opacity: 0.7; }
+
+  /* STUDENT NETWORK */
+  .network { background: var(--surface); }
+  .network-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3.5rem;
+  }
+  .network-feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .network-feature:hover {
+    border-color: var(--border);
+    background: var(--bg);
+  }
+  .feature-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(255,92,40,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .feature-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .feature-text p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+  .network-visual {
+    position: relative;
+    height: 480px;
+  }
+  .network-card-main {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    height: 300px;
+    overflow: hidden;
+  }
+  .network-card-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(255,92,40,0.1), transparent 60%);
+    border-radius: 20px;
+  }
+  .members-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .member-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+  }
+  .member-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+  }
+  .network-card-float {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 200px;
+    background: var(--gradient);
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: #fff;
+  }
+  .network-card-float .big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .network-card-float .float-label {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 0.3rem;
+  }
+
+  /* BRAND SOLUTIONS */
+  .brands { }
+  .brand-packages {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .pkg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pkg-card.featured {
+    border-color: rgba(255,92,40,0.4);
+    background: linear-gradient(135deg, rgba(255,92,40,0.06), rgba(255,179,71,0.03));
+  }
+  .pkg-card:hover { transform: translateY(-4px); }
+  .pkg-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .pkg-badge.popular { background: rgba(255,92,40,0.15); color: var(--accent); }
+  .pkg-badge.starter { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .pkg-badge.enterprise { background: rgba(255,179,71,0.15); color: var(--accent2); }
+  .pkg-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .pkg-card .pkg-desc { font-size: 0.875rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.6; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .pkg-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text);
+  }
+  .pkg-features li::before {
+    content: '✓';
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(255,92,40,0.15);
+    color: var(--accent);
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .pkg-cta {
+    display: block;
+    margin-top: 2rem;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .pkg-cta.outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .pkg-cta.outline:hover { border-color: var(--accent); color: var(--accent); }
+  .pkg-cta.filled {
+    background: var(--gradient);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255,92,40,0.3);
+  }
+  .pkg-cta.filled:hover { opacity: 0.9; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--surface); }
+  .testi-grid {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .testi-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(255,92,40,0.25); }
+  .testi-stars { color: var(--accent2); font-size: 0.85rem; margin-bottom: 1rem; }
+  .testi-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .testi-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.875rem; font-weight: 600; }
+  .testi-role { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 8rem 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,92,40,0.1), transparent 70%);
+  }
+  .cta-section .section-title { max-width: none; margin: 0 auto; }
+  .cta-section .section-sub { margin: 1rem auto 0; text-align: center; }
+  .cta-actions { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* CONTACT */
+  .contact { background: var(--surface); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    margin-top: 3.5rem;
+  }
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(255,92,40,0.1);
+    border: 1px solid rgba(255,92,40,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .contact-detail p { font-size: 0.875rem; color: var(--muted); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  input:focus, select:focus, textarea:focus { border-color: rgba(255,92,40,0.5); }
+  select { appearance: none; cursor: pointer; }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gradient);
+    color: #fff;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 4rem 5vw 2rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .logo { font-size: 1.5rem; display: inline-block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; max-width: 28ch; }
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-col a {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--muted);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(255,92,40,0.07); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .init-grid { grid-template-columns: 1fr; }
+    .network-layout { grid-template-columns: 1fr; }
+    .network-visual { display: none; }
+    .brand-packages { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: 2.8rem; }
+    .hero-stats { gap: 2rem; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">Young Compete</a>
+  <ul class="nav-links">
+    <li><a href="#initiatives">Initiatives</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#network">Student Network</a></li>
+    <li><a href="#brands">Brand Solutions</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Join Us</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">✕</button>
+  <a href="#initiatives" class="menu-link">Initiatives</a>
+  <a href="#events" class="menu-link">Events</a>
+  <a href="#network" class="menu-link">Student Network</a>
+  <a href="#brands" class="menu-link">Brand Solutions</a>
+  <a href="#contact" class="menu-link">Contact</a>
+  <a href="#contact" class="btn-primary">Join Us →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">
+    <span></span> India's Student Empowerment Platform
+  </div>
+  <h1 class="hero-title">Empowering Your <em>Journey</em> to Success</h1>
+  <p class="hero-sub">Young Compete connects ambitious students with competitions, career support, and brand partnerships — bridging talent to opportunity across India.</p>
+  <div class="hero-actions">
+    <a href="#network" class="btn-primary">Join the Network →</a>
+    <a href="#events" class="btn-ghost">Explore Events</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" data-target="20000">20K+</div>
+      <div class="stat-label">Student Community</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">60+</div>
+      <div class="stat-label">Events & Contests</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Tech & Activity Meets</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7</div>
+      <div class="stat-label">State Communities</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="accent">★ Student Network</span>
+    <span>Career Support</span>
+    <span class="accent">★ Brand Solutions</span>
+    <span>Events & Contests</span>
+    <span class="accent">★ Tech Meets</span>
+    <span>Growth Center</span>
+    <span class="accent">★ 7 States</span>
+    <span>20K+ Students</span>
+    <span class="accent">★ Student Network</span>
+    <span>Career Support</span>
+    <span class="accent">★ Brand Solutions</span>
+    <span>Events & Contests</span>
+    <span class="accent">★ Tech Meets</span>
+    <span>Growth Center</span>
+    <span class="accent">★ 7 States</span>
+    <span>20K+ Students</span>
+  </div>
+</div>
+
+<!-- INITIATIVES -->
+<section class="initiatives" id="initiatives">
+  <div class="reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Core Initiatives</h2>
+    <p class="section-sub">Three pillars that drive student growth, career readiness, and brand reach across India.</p>
+  </div>
+  <div class="init-grid reveal">
+    <div class="init-card">
+      <div class="init-icon">🎓</div>
+      <h3>Student Network</h3>
+      <p>Connect with a thriving community of 20,000+ students across 7 states. Share knowledge, find mentors, collaborate on projects, and grow together.</p>
+      <a href="#network" class="init-link">Explore Network →</a>
+    </div>
+    <div class="init-card">
+      <div class="init-icon">🚀</div>
+      <h3>Growth Center</h3>
+      <p>Access career support, skill-building workshops, resume reviews, interview prep, and direct pathways to internships and full-time opportunities.</p>
+      <a href="#" class="init-link">Visit Growth Center →</a>
+    </div>
+    <div class="init-card">
+      <div class="init-icon">🏷️</div>
+      <h3>Brand Solutions</h3>
+      <p>Brands and businesses reach India's most engaged youth through curated campaigns, campus ambassador programs, and event sponsorships.</p>
+      <a href="#brands" class="init-link">Partner With Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="reveal">
+    <div class="section-label">What's On</div>
+    <h2 class="section-title">Upcoming Events</h2>
+    <p class="section-sub">Compete, collaborate, and grow at our curated events, hackathons, and activity meets.</p>
+  </div>
+  <div class="events-grid reveal">
+    <div class="event-card">
+      <div class="event-thumb">
+        <div class="event-thumb-bg"></div>
+        <span style="position:relative;z-index:1">💻</span>
+        <div class="event-badge">Hackathon</div>
+      </div>
+      <div class="event-body">
+        <div class="event-date">April 12–14, 2026</div>
+        <h3>BuildIndia Hackathon 2026</h3>
+        <p>48 hours of ideating, building, and pitching solutions for real-world Indian problems. Open to all engineering & design students.</p>
+      </div>
+      <div class="event-footer">
+        <span class="event-location">📍 Hyderabad</span>
+        <a href="#contact" class="event-btn">Register →</a>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-thumb" style="background:#1a1a24">
+        <div class="event-thumb-bg"></div>
+        <span style="position:relative;z-index:1">🎤</span>
+        <div class="event-badge">Summit</div>
+      </div>
+      <div class="event-body">
+        <div class="event-date">May 3, 2026</div>
+        <h3>Young Leaders Summit</h3>
+        <p>Connect with industry leaders, startup founders, and change-makers at our flagship annual summit for the next generation.</p>
+      </div>
+      <div class="event-footer">
+        <span class="event-location">📍 Bangalore</span>
+        <a href="#contact" class="event-btn">Register →</a>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-thumb" style="background:#1a1a24">
+        <div class="event-thumb-bg"></div>
+        <span style="position:relative;z-index:1">🧠</span>
+        <div class="event-badge">Quiz</div>
+      </div>
+      <div class="event-body">
+        <div class="event-date">April 26, 2026</div>
+        <h3>National Campus Quiz Championship</h3>
+        <p>India's biggest inter-college quiz competition spanning 7 states. Win cash prizes and national recognition.</p>
+      </div>
+      <div class="event-footer">
+        <span class="event-location">📍 Online + Offline</span>
+        <a href="#contact" class="event-btn">Register →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT NETWORK -->
+<section class="network" id="network">
+  <div class="network-layout">
+    <div class="reveal">
+      <div class="section-label">Community</div>
+      <h2 class="section-title">A Platform Built for Your Skills</h2>
+      <p class="section-sub">Join the most active student community in India. Find your tribe, sharpen your edge, and build a career you're proud of.</p>
+      <div style="margin-top:2.5rem; display:flex; flex-direction:column; gap:0.5rem;">
+        <div class="network-feature">
+          <div class="feature-icon">🤝</div>
+          <div class="feature-text">
+            <h4>Peer Mentorship</h4>
+            <p>Get paired with seniors and alumni who've been where you want to go.</p>
+          </div>
+        </div>
+        <div class="network-feature">
+          <div class="feature-icon">🏆</div>
+          <div class="feature-text">
+            <h4>Competitions & Contests</h4>
+            <p>60+ curated opportunities to showcase talent and win recognition.</p>
+          </div>
+        </div>
+        <div class="network-feature">
+          <div class="feature-icon">💼</div>
+          <div class="feature-text">
+            <h4>Internship & Placement Support</h4>
+            <p>Direct connections with 100+ partner companies actively hiring.</p>
+          </div>
+        </div>
+        <div class="network-feature">
+          <div class="feature-icon">🌐</div>
+          <div class="feature-text">
+            <h4>State Communities</h4>
+            <p>Active chapters in 7 states — local events, meetups, and opportunities.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <a href="#contact" class="btn-primary">Join the Network →</a>
+      </div>
+    </div>
+    <div class="network-visual reveal">
+      <div class="network-card-main">
+        <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Active Members</div>
+        <div style="font-size:0.8rem;color:var(--muted)">Online now across India</div>
+        <div class="members-row">
+          <div class="member-chip"><div class="member-dot"></div>Riya M. · Design</div>
+          <div class="member-chip"><div class="member-dot"></div>Arjun K. · Engineering</div>
+          <div class="member-chip"><div class="member-dot"></div>Sneha P. · Marketing</div>
+          <div class="member-chip"><div class="member-dot"></div>Dev S. · Finance</div>
+          <div class="member-chip"><div class="member-dot"></div>Priya N. · Tech</div>
+          <div class="member-chip"><div class="member-dot"></div>Karan V. · Strategy</div>
+          <div class="member-chip"><div class="member-dot"></div>Ananya R. · Law</div>
+          <div class="member-chip"><div class="member-dot" style="background:#fbbf24"></div>+19,000 more</div>
+        </div>
+      </div>
+      <div class="network-card-float">
+        <div class="big-num">20K+</div>
+        <div class="float-label">Students & Growing</div>
+        <div style="margin-top:1rem;font-size:0.75rem;opacity:0.8;">Across 7 Indian states 🇮🇳</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND SOLUTIONS -->
+<section id="brands">
+  <div class="reveal">
+    <div class="section-label">For Businesses</div>
+    <h2 class="section-title">Reach India's Youth with Brand Solutions</h2>
+    <p class="section-sub">Partner with Young Compete to put your brand in front of 20,000+ engaged students at the right moments.</p>
+  </div>
+  <div class="brand-packages reveal">
+    <div class="pkg-card">
+      <div class="pkg-badge starter">Starter</div>
+      <h3>Campus Presence</h3>
+      <p class="pkg-desc">Ideal for brands taking their first steps into student engagement and awareness.</p>
+      <ul class="pkg-features">
+        <li>Event banner placement</li>
+        <li>Social media mention</li>
+        <li>1 campus activation</li>
+        <li>Post-event report</li>
+      </ul>
+      <a href="#contact" class="pkg-cta outline">Get Started →</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge popular">Most Popular</div>
+      <h3>Growth Partner</h3>
+      <p class="pkg-desc">Deep integration into our ecosystem for brands serious about youth marketing.</p>
+      <ul class="pkg-features">
+        <li>Ambassador program (50+ students)</li>
+        <li>Dedicated event sponsorship</li>
+        <li>Content creation package</li>
+        <li>Lead generation campaign</li>
+        <li>Monthly analytics dashboard</li>
+      </ul>
+      <a href="#contact" class="pkg-cta filled">Partner With Us →</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-badge enterprise">Enterprise</div>
+      <h3>Strategic Alliance</h3>
+      <p class="pkg-desc">End-to-end youth engagement strategy for large enterprises and institutions.</p>
+      <ul class="pkg-features">
+        <li>Co-branded national events</li>
+        <li>Multi-state ambassador network</li>
+        <li>Custom hackathon / competition</li>
+        <li>Talent pipeline access</li>
+        <li>Dedicated account manager</li>
+      </ul>
+      <a href="#contact" class="pkg-cta outline">Talk to Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <div class="section-label">Success Stories</div>
+    <h2 class="section-title">Voices from Our Community</h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Young Compete completely changed my career trajectory. I got my first internship through their network and landed a full-time role within 6 months of graduating."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Arjun Kumar</div>
+          <div class="testi-role">Software Engineer · Hyderabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The hackathons and competitions gave me real experience to put on my resume. I won two national competitions and got noticed by top recruiters."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RP</div>
+        <div>
+          <div class="testi-name">Riya Patel</div>
+          <div class="testi-role">Product Manager · Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"As a brand partner, the ROI from our Young Compete campaign was extraordinary. The student engagement was genuine and our leads converted at 3x the normal rate."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MS</div>
+        <div>
+          <div class="testi-name">Meera Sharma</div>
+          <div class="testi-role">Marketing Head · EdTech Startup</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <div class="section-label" style="text-align:center;">Shape the Future</div>
+    <h2 class="section-title">Ready to Start Your Journey?</h2>
+    <p class="section-sub">Join 20,000+ students who are building skills, winning competitions, and launching careers with Young Compete.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-primary">Join the Network →</a>
+      <a href="#brands" class="btn-ghost">Partner as a Brand</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-layout">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's Build Something Together</h2>
+      <p class="section-sub">Whether you're a student looking to grow or a brand looking to reach India's best youth — we'd love to hear from you.</p>
+      <div style="margin-top:2.5rem;">
+        <div class="contact-info-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <h4>Email</h4>
+            <p>hello@youngcompete.com</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <h4>Headquarters</h4>
+            <p>Hyderabad, Telangana, India</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail">
+            <h4>Follow Us</h4>
+            <p>@youngcompete on Instagram, LinkedIn & Twitter</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:2.5rem;">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;">Send us a message</h3>
+        <p style="font-size:0.875rem;color:var(--muted);margin-bottom:2rem;">We typically respond within 24 hours.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Arjun" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Kumar" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>I am a...</label>
+          <select>
+            <option value="">Select one</option>
+            <option>Student looking to join</option>
+            <option>Brand / Business partner</option>
+            <option>Educational institution</option>
+            <option>Event collaborator</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about yourself or what you're looking for..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(event)">Send Message →</button>
+        <div id="form-success" style="display:none;margin-top:1rem;padding:0.75rem 1rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:10px;font-size:0.875rem;color:#22c55e;">
+          ✓ Your message has been sent! We'll be in touch soon.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">Young Compete</a>
+      <p>Empowering careers and brands across India by connecting ambitious students with the opportunities they deserve.</p>
+      <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--muted);">A Sug Creative Venture © 2025</p>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#network">Student Network</a></li>
+        <li><a href="#initiatives">Growth Center</a></li>
+        <li><a href="#brands">Brand Solutions</a></li>
+        <li><a href="#events">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Young Compete. All rights reserved. Made with ❤️ in India.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Instagram">𝕀</a>
+      <a href="#" class="social-link" title="LinkedIn">in</a>
+      <a href="#" class="social-link" title="Twitter">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('menuClose').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Message Sent! ✓';
+      document.getElementById('form-success').style.display = 'block';
+    }, 1200);
+  }
+
+  // Nav scroll style
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 40) {
+      nav.style.background = 'rgba(10,10,15,0.97)';
+    } else {
+      nav.style.background = 'rgba(10,10,15,0.8)';
+    }
+  });
+</script>
+</body>
+</html>
